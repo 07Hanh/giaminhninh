@@ -19,7 +19,6 @@ import net.minecraft.world.level.block.entity.EnderChestBlockEntity;
 import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import net.minecraft.world.level.block.entity.TrappedChestBlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
@@ -41,26 +40,27 @@ public final class EspRenderer {
             return;
         }
 
-        PoseStack poseStack = context.matrices();
+        // Không thoát sớm nếu context.matrices() hoặc consumers() bị null — tự dự phòng an toàn
+        PoseStack poseStack = context.matrices() != null ? context.matrices() : new PoseStack();
         MultiBufferSource consumers = context.consumers();
-        if (poseStack == null || consumers == null) {
-            return;
-        }
+        MultiBufferSource.BufferSource bufferSource = (consumers instanceof MultiBufferSource.BufferSource bs)
+                ? bs
+                : mc.renderBuffers().bufferSource();
 
         Vec3 camPos = context.worldState().cameraRenderState.pos;
         poseStack.pushPose();
         poseStack.translate(-camPos.x, -camPos.y, -camPos.z);
 
-        VertexConsumer buffer = consumers.getBuffer(EspRenderTypes.ESP_FILLED);
+        VertexConsumer buffer = bufferSource.getBuffer(EspRenderTypes.ESP_FILLED);
         Matrix4f matrix = poseStack.last().pose();
 
-        // 1. Chest & Shulker ESP (quét quanh camera khi bật FreeCam)
+        // 1. Chest & Shulker ESP
         if (EspConfig.storageEspEnabled) {
             ChunkPos center = FreeCamController.getAnchorChunk(mc.player.blockPosition());
             renderStorageEsp(level, center, matrix, buffer);
         }
 
-        // 2. Player ESP (hiện thêm hộp xanh ngọc tại thân thật khi bật FreeCam)
+        // 2. Player ESP
         if (EspConfig.playerEspEnabled) {
             renderPlayerEsp(mc, level, matrix, buffer);
         }
@@ -71,18 +71,14 @@ public final class EspRenderer {
         }
 
         poseStack.popPose();
-
-        // Đẩy batch render ngay lập tức cho RenderType tùy chỉnh
-        if (consumers instanceof MultiBufferSource.BufferSource bufferSource) {
-            bufferSource.endBatch(EspRenderTypes.ESP_FILLED);
-        }
+        bufferSource.endBatch(EspRenderTypes.ESP_FILLED);
     }
 
     private static void renderStorageEsp(ClientLevel level, ChunkPos center, Matrix4f matrix, VertexConsumer buffer) {
         int radius = EspConfig.storageChunkRadius;
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
-                LevelChunk chunk = level.getChunkSource().getChunk(center.x + dx, center.z + dz, ChunkStatus.FULL, false);
+                LevelChunk chunk = level.getChunkSource().getChunkNow(center.x + dx, center.z + dz);
                 if (chunk == null) {
                     continue;
                 }
@@ -92,8 +88,8 @@ public final class EspRenderer {
                         BlockPos pos = be.getBlockPos();
                         drawFilledBox(
                                 matrix, buffer,
-                                pos.getX() + 0.05f, pos.getY() + 0.05f, pos.getZ() + 0.05f,
-                                pos.getX() + 0.95f, pos.getY() + 0.95f, pos.getZ() + 0.95f,
+                                pos.getX() + 0.04f, pos.getY() + 0.04f, pos.getZ() + 0.04f,
+                                pos.getX() + 0.96f, pos.getY() + 0.96f, pos.getZ() + 0.96f,
                                 color
                         );
                     }
@@ -151,8 +147,8 @@ public final class EspRenderer {
                 BlockPos pos = entry.pos();
                 drawFilledBox(
                         matrix, buffer,
-                        pos.getX() + 0.08f, pos.getY() + 0.08f, pos.getZ() + 0.08f,
-                        pos.getX() + 0.92f, pos.getY() + 0.92f, pos.getZ() + 0.92f,
+                        pos.getX() + 0.06f, pos.getY() + 0.06f, pos.getZ() + 0.06f,
+                        pos.getX() + 0.94f, pos.getY() + 0.94f, pos.getZ() + 0.94f,
                         entry.color()
                 );
             }

@@ -56,7 +56,6 @@ public class AnarchyEspClient implements ClientModInitializer {
                 CATEGORY
         ));
 
-        // Xử lý nhấn phím tắt + cập nhật FreeCam & OreScanner theo từng tick
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (keyStorageEsp.consumeClick()) {
                 EspConfig.storageEspEnabled = !EspConfig.storageEspEnabled;
@@ -82,14 +81,13 @@ public class AnarchyEspClient implements ClientModInitializer {
             OreScanner.onClientTick(mc);
         });
 
-        // Tắt FreeCam và xóa cache khi rời server để tránh giữ trạng thái cũ
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             FreeCamController.disable(client);
             OreScanner.clear();
         });
 
-        // Đăng ký vẽ ESP vào pipeline render thế giới 1.21.11
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(EspRenderer::render);
+        // Dùng BEFORE_TRANSLUCENT thay cho BEFORE_DEBUG_RENDER (vốn không có PoseStack trên 1.21.11)
+        WorldRenderEvents.BEFORE_TRANSLUCENT.register(EspRenderer::render);
     }
 
     private static void notifyPlayer(Minecraft mc, String feature, boolean state) {

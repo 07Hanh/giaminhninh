@@ -11,11 +11,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
-import net.minecraft.world.level.chunk.status.ChunkStatus;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -26,6 +26,7 @@ public final class OreScanner {
 
     public record OreEntry(BlockPos pos, float[] color) {}
 
+    private static final int CHUNKS_PER_TICK = 4;
     private static final Map<ChunkPos, List<OreEntry>> CHUNK_CACHE = new HashMap<>();
     private static final Queue<ChunkPos> SCAN_QUEUE = new ArrayDeque<>();
     private static ChunkPos lastAnchorChunk = null;
@@ -48,7 +49,6 @@ public final class OreScanner {
         ChunkPos currentChunk = FreeCamController.getAnchorChunk(mc.player.blockPosition());
         int radius = EspConfig.oreChunkRadius;
 
-        // Nạp lại danh sách chunk cần quét khi đổi chunk hoặc mỗi 5 giây (100 tick)
         if (!currentChunk.equals(lastAnchorChunk) || ++rescanCooldown >= 100) {
             lastAnchorChunk = currentChunk;
             rescanCooldown = 0;
@@ -56,11 +56,10 @@ public final class OreScanner {
             enqueueNearbyChunks(currentChunk, radius);
         }
 
-        // Mỗi tick chỉ quét tối đa 1 chunk để tránh giật khung hình
-        if (!SCAN_QUEUE.isEmpty()) {
+        for (int i = 0; i < CHUNKS_PER_TICK && !SCAN_QUEUE.isEmpty(); i++) {
             ChunkPos target = SCAN_QUEUE.poll();
             if (target != null) {
-                LevelChunk chunk = level.getChunkSource().getChunk(target.x, target.z, ChunkStatus.FULL, false);
+                LevelChunk chunk = level.getChunkSource().getChunkNow(target.x, target.z);
                 if (chunk != null) {
                     CHUNK_CACHE.put(target, scanChunk(chunk));
                 }
@@ -84,11 +83,19 @@ public final class OreScanner {
 
     private static void enqueueNearbyChunks(ChunkPos center, int radius) {
         SCAN_QUEUE.clear();
+        List<ChunkPos> nearby = new ArrayList<>();
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
-                SCAN_QUEUE.offer(new ChunkPos(center.x + dx, center.z + dz));
+                nearby.add(new ChunkPos(center.x + dx, center.z + dz));
             }
         }
+        // Quét từ chunk gần nhất ra xa nhất để hiện quặng ngay lập tức
+        nearby.sort(Comparator.comparingInt(c -> {
+            int dx = c.x - center.x;
+            int dz = c.z - center.z;
+            return dx * dx + dz * dz;
+        }));
+        SCAN_QUEUE.addAll(nearby);
     }
 
     private static List<OreEntry> scanChunk(LevelChunk chunk) {

@@ -92,7 +92,6 @@ public final class FreeCamController {
         prevY = y;
         prevZ = z;
 
-        // Giữ camera đứng yên khi người chơi đang mở chat/túi đồ/menu
         if (mc.screen != null) {
             return;
         }
