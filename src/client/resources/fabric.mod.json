@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "anarchyesp",
+  "version": "${version}",
+  "name": "AnarchyESP",
+  "description": "Client-side Chest, Shulker, Player, Ore ESP and FreeCam for Minecraft 1.21.11 Fabric.",
+  "authors": [
+    "Custom"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.anarchyesp.AnarchyEspClient"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "anarchyesp.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": ">=0.141.0"
+  }
+}

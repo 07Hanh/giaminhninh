@@ -1,0 +1,29 @@
+package com.anarchyesp.render;
+
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.platform.DepthTestFunction;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.rendertype.RenderSetup;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.resources.Identifier;
+
+public final class EspRenderTypes {
+
+    // Pipeline vẽ hộp màu trong suốt xuyên tường (không bị block che khuất)
+    public static final RenderPipeline ESP_FILLED_PIPELINE = RenderPipelines.register(
+            RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
+                    .withLocation(Identifier.fromNamespaceAndPath("anarchyesp", "pipeline/esp_filled"))
+                    .withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST)
+                    .withDepthWrite(false)
+                    .withCull(false)
+                    .build()
+    );
+
+    public static final RenderType ESP_FILLED = RenderType.create(
+            "anarchyesp:filled_through_walls",
+            RenderSetup.builder(ESP_FILLED_PIPELINE)
+                    .createRenderSetup()
+    );
+
+    private EspRenderTypes() {}
+}
