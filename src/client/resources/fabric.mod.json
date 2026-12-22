@@ -3,7 +3,7 @@
   "id": "anarchyesp",
   "version": "${version}",
   "name": "AnarchyESP",
-  "description": "Client-side Chest, Shulker, Player, Ore ESP and FreeCam for Minecraft 1.21.11 Fabric.",
+  "description": "In-game Mod Menu with ESP, FreeCam, Tracers, FullBright, AutoTotem, AutoEat, HUD & Bilingual UI for Minecraft 1.21.11 Fabric.",
   "authors": [
     "Custom"
   ],

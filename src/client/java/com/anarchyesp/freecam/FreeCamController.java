@@ -1,6 +1,7 @@
 package com.anarchyesp.freecam;
 
 import com.anarchyesp.config.EspConfig;
+import com.anarchyesp.config.Lang;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -73,8 +74,9 @@ public final class FreeCamController {
         double step = scrollDelta > 0.0 ? 0.2 : -0.2;
         double updated = Math.round((EspConfig.freeCamSpeed + step) * 10.0) / 10.0;
         EspConfig.freeCamSpeed = Mth.clamp(updated, MIN_SPEED, MAX_SPEED);
+        EspConfig.save();
         if (mc != null && mc.player != null) {
-            String msg = String.format("§7[AnarchyESP] §fFreeCam Speed: §e%.1fx", EspConfig.freeCamSpeed);
+            String msg = String.format("§7[AnarchyESP] §f%s: §e%.1fx", Lang.t("msg.freecam_speed"), EspConfig.freeCamSpeed);
             mc.player.displayClientMessage(Component.literal(msg), true);
         }
     }
@@ -128,8 +130,14 @@ public final class FreeCamController {
         );
     }
 
-    public static Vec3 getPosition() {
-        return new Vec3(x, y, z);
+    public static Vec3 getLookVector() {
+        float f = pitch * ((float) Math.PI / 180.0f);
+        float g = -yaw * ((float) Math.PI / 180.0f);
+        float h = Mth.cos(g);
+        float i = Mth.sin(g);
+        float j = Mth.cos(f);
+        float k = Mth.sin(f);
+        return new Vec3(i * j, -k, h * j);
     }
 
     public static float getYaw() {

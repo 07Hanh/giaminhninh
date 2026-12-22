@@ -12,7 +12,6 @@ import net.minecraft.resources.Identifier;
 
 public final class EspRenderTypes {
 
-    // Ép rõ VertexFormat POSITION_COLOR + QUADS + TRANSLUCENT + NO_DEPTH_TEST để vẽ xuyên tường ổn định trên 1.21.11
     public static final RenderPipeline ESP_FILLED_PIPELINE = RenderPipelines.register(
             RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
                     .withLocation(Identifier.fromNamespaceAndPath("anarchyesp", "pipeline/esp_filled"))

@@ -1,5 +1,6 @@
 package com.anarchyesp.mixin;
 
+import com.anarchyesp.config.EspConfig;
 import com.anarchyesp.freecam.FreeCamController;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -38,7 +39,7 @@ public abstract class CameraMixin {
 
     @Inject(method = "getFluidInCamera", at = @At("HEAD"), cancellable = true, require = 0)
     private void anarchyesp$disableFluidOverlay(CallbackInfoReturnable<FogType> cir) {
-        if (FreeCamController.isEnabled()) {
+        if (FreeCamController.isEnabled() || EspConfig.noOverlayEnabled) {
             cir.setReturnValue(FogType.NONE);
         }
     }

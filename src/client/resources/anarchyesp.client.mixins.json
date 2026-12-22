@@ -5,7 +5,10 @@
   "client": [
     "CameraMixin",
     "EntityMixin",
+    "GameRendererMixin",
+    "GuiMixin",
     "KeyboardInputMixin",
+    "LivingEntityMixin",
     "MinecraftMixin",
     "MouseHandlerMixin"
   ],

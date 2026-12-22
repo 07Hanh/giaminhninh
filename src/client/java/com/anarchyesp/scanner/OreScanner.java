@@ -38,6 +38,11 @@ public final class OreScanner {
         CHUNK_CACHE.clear();
         SCAN_QUEUE.clear();
         lastAnchorChunk = null;
+        rescanCooldown = 0;
+    }
+
+    public static void forceRescan() {
+        clear();
     }
 
     public static void onClientTick(Minecraft mc) {
@@ -89,7 +94,6 @@ public final class OreScanner {
                 nearby.add(new ChunkPos(center.x + dx, center.z + dz));
             }
         }
-        // Quét từ chunk gần nhất ra xa nhất để hiện quặng ngay lập tức
         nearby.sort(Comparator.comparingInt(c -> {
             int dx = c.x - center.x;
             int dz = c.z - center.z;
@@ -128,16 +132,16 @@ public final class OreScanner {
     }
 
     private static float[] matchOreColor(Block block) {
-        if (block == Blocks.DIAMOND_ORE || block == Blocks.DEEPSLATE_DIAMOND_ORE) {
+        if (EspConfig.oreDiamond && (block == Blocks.DIAMOND_ORE || block == Blocks.DEEPSLATE_DIAMOND_ORE)) {
             return EspConfig.COLOR_DIAMOND;
         }
-        if (block == Blocks.ANCIENT_DEBRIS) {
+        if (EspConfig.oreDebris && block == Blocks.ANCIENT_DEBRIS) {
             return EspConfig.COLOR_DEBRIS;
         }
-        if (block == Blocks.EMERALD_ORE || block == Blocks.DEEPSLATE_EMERALD_ORE) {
+        if (EspConfig.oreEmerald && (block == Blocks.EMERALD_ORE || block == Blocks.DEEPSLATE_EMERALD_ORE)) {
             return EspConfig.COLOR_EMERALD;
         }
-        if (block == Blocks.GOLD_ORE || block == Blocks.DEEPSLATE_GOLD_ORE || block == Blocks.NETHER_GOLD_ORE) {
+        if (EspConfig.oreGold && (block == Blocks.GOLD_ORE || block == Blocks.DEEPSLATE_GOLD_ORE || block == Blocks.NETHER_GOLD_ORE)) {
             return EspConfig.COLOR_GOLD;
         }
         return null;

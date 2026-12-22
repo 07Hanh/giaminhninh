@@ -1,7 +1,16 @@
 {
   "key.category.anarchyesp.main": "AnarchyESP",
-  "key.anarchyesp.storage": "Bật/Tắt Chest & Shulker ESP",
+  "key.anarchyesp.menu": "Mở Mod Menu",
+  "key.anarchyesp.storage": "Bật/Tắt Storage ESP",
   "key.anarchyesp.player": "Bật/Tắt Player ESP",
+  "key.anarchyesp.entity": "Bật/Tắt Entity ESP",
   "key.anarchyesp.ore": "Bật/Tắt Ore ESP",
-  "key.anarchyesp.freecam": "Bật/Tắt FreeCam"
+  "key.anarchyesp.tracers": "Bật/Tắt Tracers",
+  "key.anarchyesp.fullbright": "Bật/Tắt FullBright",
+  "key.anarchyesp.freecam": "Bật/Tắt FreeCam",
+  "key.anarchyesp.autosprint": "Bật/Tắt AutoSprint",
+  "key.anarchyesp.autowalk": "Bật/Tắt AutoWalk",
+  "key.anarchyesp.zoom": "Bật/Tắt Zoom",
+  "key.anarchyesp.autototem": "Bật/Tắt AutoTotem",
+  "key.anarchyesp.autoeat": "Bật/Tắt AutoEat"
 }

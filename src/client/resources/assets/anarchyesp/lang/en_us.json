@@ -1,7 +1,16 @@
 {
   "key.category.anarchyesp.main": "AnarchyESP",
-  "key.anarchyesp.storage": "Toggle Chest & Shulker ESP",
+  "key.anarchyesp.menu": "Open Mod Menu",
+  "key.anarchyesp.storage": "Toggle Storage ESP",
   "key.anarchyesp.player": "Toggle Player ESP",
+  "key.anarchyesp.entity": "Toggle Entity ESP",
   "key.anarchyesp.ore": "Toggle Ore ESP",
-  "key.anarchyesp.freecam": "Toggle FreeCam"
+  "key.anarchyesp.tracers": "Toggle Tracers",
+  "key.anarchyesp.fullbright": "Toggle FullBright",
+  "key.anarchyesp.freecam": "Toggle FreeCam",
+  "key.anarchyesp.autosprint": "Toggle AutoSprint",
+  "key.anarchyesp.autowalk": "Toggle AutoWalk",
+  "key.anarchyesp.zoom": "Toggle Zoom",
+  "key.anarchyesp.autototem": "Toggle AutoTotem",
+  "key.anarchyesp.autoeat": "Toggle AutoEat"
 }
