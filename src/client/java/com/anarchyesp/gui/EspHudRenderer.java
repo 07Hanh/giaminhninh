@@ -67,7 +67,7 @@ public final class EspHudRenderer {
             if (EspConfig.autoTotemEnabled) activeModules.add(Lang.t("mod.autototem"));
             if (EspConfig.autoEatEnabled) activeModules.add(Lang.t("mod.autoeat"));
             if (EspConfig.playerAlertEnabled) activeModules.add(Lang.t("mod.alert"));
-            activeModules.sort(Comparator.comparingInt(font::width).reversed());
+            activeModules.sort(Comparator.comparingInt((String s) -> font.width(s)).reversed());
         }
 
         int lineH = 12;
